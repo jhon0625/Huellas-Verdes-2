@@ -192,7 +192,12 @@ export default function Feed() {
       await refreshProfile?.()
       await load()
     } catch (err) {
-      setLoadError('No se pudo registrar tu respuesta. ' + (err.message || 'Intenta de nuevo.'))
+      const msg = err?.message || ''
+      if (err?.code === '42501' || msg.toLowerCase().includes('row-level security')) {
+        setLoadError('No puedes validar tu propio reporte.')
+      } else {
+        setLoadError('No se pudo registrar tu respuesta. ' + (msg || 'Intenta de nuevo.'))
+      }
     } finally {
       setVotingId(null)
     }
