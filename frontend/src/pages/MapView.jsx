@@ -218,7 +218,19 @@ export default function MapView() {
 
       {/* Stats row */}
       <div className="dashboard-stats">
-        <div className="dashboard-stat-card">
+        <div
+          className="dashboard-stat-card"
+          role="button"
+          tabIndex={0}
+          onClick={() => navigate('/feed')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              navigate('/feed')
+            }
+          }}
+          style={{ cursor: 'pointer' }}
+        >
           <AlertTriangle size={18} color="#B98A1D" />
           <span className="dashboard-stat-num">{threats.length}</span>
           <span className="dashboard-stat-label">Reportes cercanos</span>

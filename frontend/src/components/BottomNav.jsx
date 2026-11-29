@@ -41,11 +41,20 @@ export default function BottomNav() {
 
   return (
     <>
-      {/* Botón flotante para abrir el menú cuando está colapsado */}
+      {/* Fondo invisible para cerrar el menú al tocar afuera */}
+      {isOpen && (
+        <div
+          className="bottom-nav-backdrop"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Botón flotante para abrir/cerrar el menú */}
       <button 
         className={`bottom-nav-toggle ${isOpen ? 'open' : ''}`}
         {...toggleHelpProps}
-        aria-label="Abrir menú"
+        aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
         title="Menú (Mantén presionado para ver ayuda)"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}

@@ -172,6 +172,13 @@ a {
   background: rgba(58, 157, 94, 0.15);
 }
 
+.bottom-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: transparent;
+}
+
 .bottom-nav-toggle {
   position: fixed;
   bottom: 25px;
@@ -188,7 +195,7 @@ a {
   justify-content: center;
   cursor: pointer;
   z-index: 101;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1), right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bottom-nav-toggle:active {
@@ -196,10 +203,20 @@ a {
 }
 
 .bottom-nav-toggle.open {
-  background: rgba(255, 255, 255, 0.8);
+  bottom: 112px;
+  right: 50%;
+  transform: translateX(50%);
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.88);
   color: #2d8a4e;
-  border: 1px solid rgba(100, 180, 130, 0.3);
-  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(100, 180, 130, 0.35);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(30, 80, 50, 0.16);
+}
+
+.bottom-nav-toggle.open:active {
+  transform: translateX(50%) scale(0.9);
 }
 
 /* --- Botones --- */
