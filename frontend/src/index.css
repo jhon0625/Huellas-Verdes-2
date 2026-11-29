@@ -2186,10 +2186,8 @@ a {
 
   .bottom-nav-glass,
   .bottom-nav-toggle.open,
-  .topbar,
-  .dashboard-header,
+  .dashboard-logo-wrap,
   .dashboard-stat-card,
-  .dashboard-mission-card,
   .dashboard-map-card,
   .login-card,
   .recovery-card,
@@ -2201,7 +2199,20 @@ a {
   .help-modal-overlay {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background-color: rgba(255, 255, 255, 0.92);
+  }
+
+  .bottom-nav-glass,
+  .bottom-nav-toggle.open,
+  .dashboard-stat-card,
+  .dashboard-map-card,
+  .login-card,
+  .recovery-card,
+  .page-intro,
+  .threat-card,
+  .volunteer-card,
+  .profile-card,
+  .stat-tile {
+    background-color: rgba(255, 255, 255, 0.9);
   }
 
   .help-modal-overlay {
