@@ -590,9 +590,7 @@ a {
   min-height: 100%;
   padding: 24px 16px 28px;
   background:
-    linear-gradient(135deg, #b8e6c8 0%, #8fd4a4 18%, #d4f0dc 45%, #9ed8b0 70%, #b8e6c8 100%);
-  background-size: 400% 400%;
-  animation: loginGradientShift 16s ease infinite;
+    linear-gradient(135deg, #b8e6c8 0%, #8fd4a4 25%, #d4f0dc 55%, #9ed8b0 80%, #b8e6c8 100%);
   font-family: 'Inter', var(--font-body);
 }
 
@@ -2176,6 +2174,38 @@ a {
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+/* --- Optimización de rendimiento en dispositivos móviles --- */
+@media (max-width: 768px) {
+  .login-screen {
+    animation: none;
+    background-size: 100% 100%;
+  }
+
+  .bottom-nav-glass,
+  .bottom-nav-toggle.open,
+  .topbar,
+  .dashboard-header,
+  .dashboard-stat-card,
+  .dashboard-mission-card,
+  .dashboard-map-card,
+  .login-card,
+  .recovery-card,
+  .page-intro,
+  .threat-card,
+  .volunteer-card,
+  .profile-card,
+  .stat-tile,
+  .help-modal-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+
+  .help-modal-overlay {
+    background-color: rgba(15, 35, 24, 0.55);
   }
 }
 

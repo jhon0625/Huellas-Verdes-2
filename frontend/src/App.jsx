@@ -1,24 +1,26 @@
+import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { NetworkProvider } from './context/NetworkContext'
 import { HelpProvider } from './context/HelpContext'
 import BottomNav from './components/BottomNav'
-import Login from './pages/Login'
-import Register from './pages/Register'
-import MapView from './pages/MapView'
-import Feed from './pages/Feed'
-import Volunteers from './pages/Volunteers'
-import VolunteerDetail from './pages/VolunteerDetail'
-import CreateVolunteer from './pages/CreateVolunteer'
-import ManageVolunteer from './pages/ManageVolunteer'
-import CheckInVolunteer from './pages/CheckInVolunteer'
-import Profile from './pages/Profile'
-import ResetPassword from './pages/ResetPassword'
-import NewReport from './pages/NewReport'
-import Education from './pages/Education'
-import Store from './pages/Store'
-import Help from './pages/Help'
 import { isSupabaseConfigured } from './supabaseClient'
+
+const Login = lazy(() => import('./pages/Login'))
+const Register = lazy(() => import('./pages/Register'))
+const MapView = lazy(() => import('./pages/MapView'))
+const Feed = lazy(() => import('./pages/Feed'))
+const Volunteers = lazy(() => import('./pages/Volunteers'))
+const VolunteerDetail = lazy(() => import('./pages/VolunteerDetail'))
+const CreateVolunteer = lazy(() => import('./pages/CreateVolunteer'))
+const ManageVolunteer = lazy(() => import('./pages/ManageVolunteer'))
+const CheckInVolunteer = lazy(() => import('./pages/CheckInVolunteer'))
+const Profile = lazy(() => import('./pages/Profile'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
+const NewReport = lazy(() => import('./pages/NewReport'))
+const Education = lazy(() => import('./pages/Education'))
+const Store = lazy(() => import('./pages/Store'))
+const Help = lazy(() => import('./pages/Help'))
 
 function ConfigurationRequired() {
   return (
@@ -71,31 +73,33 @@ export default function App() {
       <NetworkProvider>
         <HelpProvider>
           <div className="app-shell">
-            <Routes>
-            <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
-            <Route path="/registro" element={<PublicOnly><Register /></PublicOnly>} />
-            <Route path="/reset-password" element={<ResetPassword />} />
+            <Suspense fallback={<div className="loading-row">Cargando...</div>}>
+              <Routes>
+                <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
+                <Route path="/registro" element={<PublicOnly><Register /></PublicOnly>} />
+                <Route path="/reset-password" element={<ResetPassword />} />
 
-            <Route path="/mapa" element={<PrivateArea><MapView /></PrivateArea>} />
-            <Route path="/reportar" element={<PrivateArea><NewReport /></PrivateArea>} />
-            <Route path="/feed" element={<PrivateArea><Feed /></PrivateArea>} />
+                <Route path="/mapa" element={<PrivateArea><MapView /></PrivateArea>} />
+                <Route path="/reportar" element={<PrivateArea><NewReport /></PrivateArea>} />
+                <Route path="/feed" element={<PrivateArea><Feed /></PrivateArea>} />
 
-            {/* Rutas de Voluntariados */}
-            <Route path="/voluntariados" element={<PrivateArea><Volunteers /></PrivateArea>} />
-            <Route path="/voluntariados/crear" element={<PrivateArea><CreateVolunteer /></PrivateArea>} />
-            <Route path="/voluntariados/:id" element={<PrivateArea><VolunteerDetail /></PrivateArea>} />
-            <Route path="/voluntariados/:id/gestionar" element={<PrivateArea><ManageVolunteer /></PrivateArea>} />
-            <Route path="/voluntariados/:id/checkin" element={<PrivateArea><CheckInVolunteer /></PrivateArea>} />
+                {/* Rutas de Voluntariados */}
+                <Route path="/voluntariados" element={<PrivateArea><Volunteers /></PrivateArea>} />
+                <Route path="/voluntariados/crear" element={<PrivateArea><CreateVolunteer /></PrivateArea>} />
+                <Route path="/voluntariados/:id" element={<PrivateArea><VolunteerDetail /></PrivateArea>} />
+                <Route path="/voluntariados/:id/gestionar" element={<PrivateArea><ManageVolunteer /></PrivateArea>} />
+                <Route path="/voluntariados/:id/checkin" element={<PrivateArea><CheckInVolunteer /></PrivateArea>} />
 
-            {/* Rutas de Educación, Tienda y Perfil */}
-            <Route path="/educacion" element={<PrivateArea><Education /></PrivateArea>} />
-            <Route path="/tienda" element={<PrivateArea><Store /></PrivateArea>} />
-            <Route path="/perfil" element={<PrivateArea><Profile /></PrivateArea>} />
-            <Route path="/ayuda" element={<PrivateArea><Help /></PrivateArea>} />
+                {/* Rutas de Educación, Tienda y Perfil */}
+                <Route path="/educacion" element={<PrivateArea><Education /></PrivateArea>} />
+                <Route path="/tienda" element={<PrivateArea><Store /></PrivateArea>} />
+                <Route path="/perfil" element={<PrivateArea><Profile /></PrivateArea>} />
+                <Route path="/ayuda" element={<PrivateArea><Help /></PrivateArea>} />
 
-            <Route path="*" element={<Navigate to="/mapa" replace />} />
-          </Routes>
-        </div>
+                <Route path="*" element={<Navigate to="/mapa" replace />} />
+              </Routes>
+            </Suspense>
+          </div>
         </HelpProvider>
       </NetworkProvider>
     </AuthProvider>
