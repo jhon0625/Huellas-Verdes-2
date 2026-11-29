@@ -23,6 +23,7 @@ export default function Profile() {
   const wardrobeDoneProps = useLongPressHelp('wardrobe_done', { onClick: () => setShowWardrobe(false) })
 
   useEffect(() => {
+    if (!user?.id) return
     let active = true
 
     async function loadCommunityStats() {
@@ -75,7 +76,7 @@ export default function Profile() {
     return () => {
       active = false
     }
-  }, [refreshProfile])
+  }, [user?.id, refreshProfile])
 
   useEffect(() => {
     if (profile) {

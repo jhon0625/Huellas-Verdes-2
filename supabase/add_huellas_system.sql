@@ -94,3 +94,15 @@ create trigger trg_threat_validation_rewards
   after insert or update on public.threat_validations
   for each row
   execute procedure public.on_threat_validation_reward_trigger();
+
+-- 5. Evitar que el autor valide o descarte su propio reporte desde la base de datos
+drop policy if exists "Un usuario autenticado puede votar una sola vez por amenaza" on public.threat_validations;
+create policy "Un usuario autenticado puede votar una sola vez por amenaza"
+  on public.threat_validations for insert
+  with check (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.threats t
+      where t.id = threat_id and t.reporter_id <> auth.uid()
+    )
+  );

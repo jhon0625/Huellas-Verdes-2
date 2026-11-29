@@ -62,7 +62,7 @@ export default function Feed() {
         try {
           const { data, error: threatsError } = await supabase
             .from('threats')
-            .select('id, title, description, category, lat, lng, status, photo_url, created_at')
+            .select('id, reporter_id, title, description, category, lat, lng, status, photo_url, created_at')
             .gte('created_at', cutoff)
             .gte('lat', position.lat - latitudeDelta)
             .lte('lat', position.lat + latitudeDelta)
@@ -168,6 +168,10 @@ export default function Feed() {
     const target = threats.find((t) => t.id === threatId)
     if (target?.synced === false) {
       setLoadError('Este reporte aún está pendiente de sincronización en la nube.')
+      return
+    }
+    if (target?.reporter_id && target.reporter_id === user?.id) {
+      setLoadError('No puedes validar tu propio reporte.')
       return
     }
     setVotingId(threatId)
@@ -278,6 +282,7 @@ export default function Feed() {
               onVote={handleVote}
               voting={votingId === t.id}
               hasVoted={t.id in myVotes}
+              isOwnReport={Boolean(t.reporter_id && t.reporter_id === user?.id)}
             />
           ))}
         </div>

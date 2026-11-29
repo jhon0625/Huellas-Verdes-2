@@ -17,7 +17,7 @@ const STATUS_LABELS = {
   resuelto: 'Resuelto',
 }
 
-export default function ThreatCard({ threat, onVote, voting, hasVoted }) {
+export default function ThreatCard({ threat, onVote, voting, hasVoted, isOwnReport = false }) {
   const {
     title,
     description,
@@ -138,6 +138,20 @@ export default function ThreatCard({ threat, onVote, voting, hasVoted }) {
           }}
         >
           <span>⏳ Guardado localmente. Se sincronizará con la comunidad al tener conexión.</span>
+        </div>
+      ) : isOwnReport ? (
+        <div
+          style={{
+            padding: '8px 12px',
+            marginTop: 10,
+            borderRadius: 8,
+            background: 'rgba(46, 125, 50, 0.08)',
+            color: '#2d6a4f',
+            fontSize: '12px',
+            fontWeight: 600,
+          }}
+        >
+          Tu reporte ({confirmations} confirmaciones · {dismissals} descartes) — otros vecinos pueden validarlo.
         </div>
       ) : (
         onVote && (
