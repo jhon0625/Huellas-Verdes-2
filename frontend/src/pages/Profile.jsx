@@ -87,6 +87,30 @@ export default function Profile() {
 
   const huellas = profile?.huellas ?? 0
 
+  const handleChangeGender = async (gender) => {
+    const newEquipped = {
+      ...equippedState,
+      gender,
+    }
+
+    setEquippedState(newEquipped)
+    updateProfile({ equipped: newEquipped })
+
+    try {
+      if (user) {
+        const { error } = await supabase
+          .from('profiles')
+          .update({ equipped: newEquipped })
+          .eq('id', user.id)
+
+        if (error) throw error
+        refreshProfile?.()
+      }
+    } catch (err) {
+      console.error('Error al guardar el género del personaje:', err)
+    }
+  }
+
   const handleToggleEquip = async (item) => {
     const isCurrentlyEquipped = equippedState[item.category] === item.id
     const newEquipped = {
@@ -134,7 +158,7 @@ export default function Profile() {
             backgroundColor: '#ffffff',
             border: '3px solid #74c69d',
             borderRadius: '24px',
-            margin: '0 auto 12px auto',
+            margin: '0 auto 10px auto',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -144,6 +168,46 @@ export default function Profile() {
           }}
         >
           <CharacterDoll equipped={equippedState} size={130} />
+        </div>
+
+        {/* Selector de sexo del personaje */}
+        <div
+          style={{
+            display: 'inline-flex',
+            backgroundColor: '#e8f5e9',
+            border: '1.5px solid #95d5b2',
+            borderRadius: '20px',
+            padding: '3px',
+            gap: '4px',
+            marginBottom: '12px'
+          }}
+        >
+          {[
+            { id: 'male', label: 'Hombre' },
+            { id: 'female', label: 'Mujer' },
+          ].map((option) => {
+            const active = (equippedState?.gender || 'male') === option.id
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => handleChangeGender(option.id)}
+                style={{
+                  border: 'none',
+                  borderRadius: '16px',
+                  padding: '5px 14px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  backgroundColor: active ? '#2d6a4f' : 'transparent',
+                  color: active ? '#ffffff' : '#2d6a4f',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                {option.label}
+              </button>
+            )
+          })}
         </div>
 
         <h3 className="profile-name">

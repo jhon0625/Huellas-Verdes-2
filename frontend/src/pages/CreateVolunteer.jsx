@@ -69,6 +69,53 @@ function randomCode() {
   return code
 }
 
+const FORBIDDEN_KEYWORDS = [
+  'cazar',
+  'caza',
+  'caceria',
+  'cazador',
+  'perseguir',
+  'talar',
+  'tala',
+  'deforestar',
+  'quemar',
+  'quema',
+  'incendiar',
+  'incendio',
+  'matar',
+  'exterminar',
+  'envenenar',
+  'destruir',
+  'capturar',
+  'traficar',
+  'maltratar',
+  'herir',
+  'disparar',
+  'contaminar',
+  'danar',
+  'sacrificar',
+  'aniquilar',
+  'asfixiar',
+  'ahogar',
+  'atropellar',
+]
+
+function findForbiddenWord(text) {
+  if (!text) return null
+  const normalized = text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+
+  for (const word of FORBIDDEN_KEYWORDS) {
+    const regex = new RegExp(`\\b${word}\\b`, 'i')
+    if (regex.test(normalized)) {
+      return word
+    }
+  }
+  return null
+}
+
 // Estilos consistentes con la paleta de Huellas Verdes
 const inputStyle = {
   width: '100%',
@@ -160,6 +207,19 @@ export default function CreateVolunteer() {
     e.preventDefault()
     if (!form.title.trim() || !form.event_day || !form.event_time) {
       setError('Por favor completa el título, la fecha y la hora del evento.')
+      return
+    }
+
+    const forbidden =
+      findForbiddenWord(form.title) ||
+      findForbiddenWord(form.description) ||
+      findForbiddenWord(form.location_name)
+
+    if (forbidden) {
+      setError(
+        `No se permiten palabras relacionadas con daño ambiental o maltrato ("${forbidden}"). ` +
+          'Los voluntariados deben enfocarse en proteger y cuidar la naturaleza.'
+      )
       return
     }
 

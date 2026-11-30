@@ -17,6 +17,7 @@ export default function Store() {
   const [loading, setLoading] = useState(true)
   const [actionLoading, setActionLoading] = useState(false)
   const [toast, setToast] = useState(null)
+  const [confirmItem, setConfirmItem] = useState(null)
   const refreshHelpProps = useLongPressHelp('store_refresh', { onClick: () => fetchProfile() })
 
   useEffect(() => {
@@ -438,7 +439,7 @@ export default function Store() {
                   </button>
                 ) : (
                   <button
-                    onClick={() => handleBuyItem(item)}
+                    onClick={() => setConfirmItem(item)}
                     disabled={!canAfford || actionLoading}
                     style={{
                       width: '100%',
@@ -466,6 +467,106 @@ export default function Store() {
         </div>
 
       </div>
+
+      {/* Modal de confirmación de compra */}
+      {confirmItem && (
+        <div
+          onClick={() => !actionLoading && setConfirmItem(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 35, 24, 0.55)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+            zIndex: 1000,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '22px',
+              padding: '22px 20px',
+              width: '100%',
+              maxWidth: '340px',
+              textAlign: 'center',
+              boxShadow: '0 14px 32px rgba(0,0,0,0.22)',
+              border: '2px solid #95d5b2',
+            }}
+          >
+            <div
+              style={{
+                width: '68px',
+                height: '68px',
+                borderRadius: '18px',
+                backgroundColor: '#f4f9f5',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '34px',
+                margin: '0 auto 12px',
+              }}
+            >
+              {confirmItem.icon || '👕'}
+            </div>
+            <h3 style={{ margin: '0 0 6px', fontSize: '17px', color: '#1b4332' }}>
+              ¿Seguro que quieres comprar este artículo?
+            </h3>
+            <p style={{ margin: '0 0 16px', fontSize: '13.5px', color: '#3d6b4e', lineHeight: 1.45 }}>
+              <strong>{confirmItem.name}</strong> por{' '}
+              <strong>{confirmItem.price.toLocaleString('es-CO')} Huellas</strong>.
+              <br />
+              <span style={{ fontSize: '12px', color: '#52796f' }}>
+                Saldo restante: {(profile.huellas - confirmItem.price).toLocaleString('es-CO')} Huellas
+              </span>
+            </p>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button
+                type="button"
+                disabled={actionLoading}
+                onClick={() => setConfirmItem(null)}
+                style={{
+                  flex: 1,
+                  padding: '10px',
+                  borderRadius: '12px',
+                  border: '1.5px solid #cfd8dc',
+                  backgroundColor: '#ffffff',
+                  color: '#455a64',
+                  fontWeight: 'bold',
+                  fontSize: '13px',
+                  cursor: 'pointer',
+                }}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={actionLoading}
+                onClick={async () => {
+                  const itemToBuy = confirmItem
+                  setConfirmItem(null)
+                  await handleBuyItem(itemToBuy)
+                }}
+                style={{
+                  flex: 1,
+                  padding: '10px',
+                  borderRadius: '12px',
+                  border: 'none',
+                  backgroundColor: '#2d6a4f',
+                  color: '#ffffff',
+                  fontWeight: 'bold',
+                  fontSize: '13px',
+                  cursor: 'pointer',
+                }}
+              >
+                Sí, comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

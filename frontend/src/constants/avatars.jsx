@@ -633,6 +633,7 @@ export const CLOTHING_CATALOG = [
 ]
 
 export const DEFAULT_EQUIPPED = {
+  gender: 'male',
   gorras: null,
   gafas: null,
   ropa: null,
